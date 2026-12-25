@@ -115,10 +115,22 @@ from bisos.bpo import bpoFpBases
 from bisos.pals import palsBpo
 # from bisos.pals import palsRepo
 from bisos.pals import repoLiveParams
-from bisos.cntnr import curFps
 # from bisos.icm import fpath
 
 from bisos.b import fpCls
+
+####+BEGIN: b:py3:cs:func/typing :funcName "curPlatformFpsBaseDir" :comment "Moved from bisos.cntnr curFps.baseDirObtain" :funcType "" :retType "str" :deco "" :argsList ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  F-T-       [[elisp:(outline-show-subtree+toggle)][||]] /curPlatformFpsBaseDir/  Moved from bisos.cntnr curFps.baseDirObtain  [[elisp:(org-cycle)][| ]]
+#+end_org """
+def curPlatformFpsBaseDir(
+####+END:
+) -> str:
+    """ #+begin_org
+** The base dir of this platform's live params, the target of =targetModeSet here=. Was bisos.cntnr's
+   =curFps.baseDirObtain()=. The path is runtime data: keep it unchanged.
+    #+end_org """
+    return "/bisos/cur/cntnr/fps"
 
 ####+BEGIN: bx:cs:py3:section :title "Class Definitions"
 """ #+begin_org
@@ -535,7 +547,7 @@ class targetModeSet(cs.Cmnd):
         if cmndArgs[0] == "here":
             liveTargetFpsInst.fps_setParam('palsLiveTargetMode', "here")
 
-            hereParamsBasePath = pathlib.Path(curFps.baseDirObtain())
+            hereParamsBasePath = pathlib.Path(curPlatformFpsBaseDir())
 
             fpath.symlinkUpdate(hereParamsBasePath, targetParamsBasePath)
 

@@ -92,6 +92,10 @@ Last updated: 2026-10-19 (the .internal names and the PALS-BXO/CBM model added; 
   - Out of chain: AI-Outputs.org (blee-binders/evolution) entries on the dnsCap block, the CBS-symlink
     fix and sysCbmManage's bare ftoBranchProc.spcs.
 
+* Records Outside This Repo's Import Chain
+  - <2026-12-24> =baseLiveTargets.py=: =curPlatformFpsBaseDir()=, moved from bisos.cntnr's =curFps.baseDirObtain=
+    (breaking the cntnr <-> pals import cycle). Recorded in modelAndTerminology, TODO 3.3: /bisos/git/bxRepos/blee-binders/bisos-core/modelAndTerminology/AI-WorkPlan.org
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # End:
